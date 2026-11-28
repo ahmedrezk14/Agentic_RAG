@@ -1,0 +1,1067 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "project_id": 99,
+  "judge_model": "openai/gpt-oss-120b",
+  "summary": {
+    "total_queries": 55,
+    "http_errors": 0,
+    "overall_answerable_accuracy_pct": 86.36,
+    "answerable_accuracy_pct": 89.66,
+    "hard_hidden_accuracy_pct": 80.0,
+    "unanswerable_refusal_rate_pct": 100.0,
+    "inline_citation_coverage_pct": 90.91,
+    "route_retrieve_accuracy_pct": 0.0,
+    "avg_retry_count": 0.0,
+    "avg_latency_ms": 2160.27,
+    "counts": {
+      "answerable": {
+        "passed": 26,
+        "total": 29
+      },
+      "hard_hidden": {
+        "passed": 12,
+        "total": 15
+      },
+      "unanswerable": {
+        "refused": 11,
+        "total": 11
+      },
+      "inline_citations": {
+        "cited": 40,
+        "eligible": 44
+      },
+      "route_retrieve": {
+        "hits": 0,
+        "total": 55
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "category": "answerable",
+      "contract": "VitalibisInc",
+      "clause_type": "Payment Terms",
+      "thread_id": null,
+      "question": "How many days are invoices due under the VitalibisInc agreement and what late payment interest rate applies?",
+      "relevant_doc_indices": [
+        4
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the 30‑day payment term and the 1% per month late interest rate, matching the reference.",
+      "latency_ms": 12263.79,
+      "answer": "Invoices must be paid within 30 days of the VOTOCAST invoice, and any payment made after that date accrues interest at a rate of 1 percent per month (or the maximum rate permitted by law, whichever is lower) [Chunk 1]."
+    },
+    {
+      "id": "q02",
+      "category": "answerable",
+      "contract": "VitalibisInc",
+      "clause_type": "Confidentiality",
+      "thread_id": null,
+      "question": "How long do confidentiality obligations survive after termination of the VitalibisInc agreement?",
+      "relevant_doc_indices": [
+        11
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states that confidentiality obligations survive for three years after termination, matching the reference.",
+      "latency_ms": 2071.63,
+      "answer": "The confidentiality obligations continue for three (3) years after the agreement’s expiration or termination. 【Chunk 1】"
+    },
+    {
+      "id": "q03",
+      "category": "answerable",
+      "contract": "VitalibisInc",
+      "clause_type": "Notice Period To Terminate Renewal",
+      "thread_id": null,
+      "question": "How many days prior written notice is required to prevent automatic renewal of the VitalibisInc hosting agreement?",
+      "relevant_doc_indices": [
+        14
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the 180‑day written notice requirement to prevent automatic renewal, matching the reference.",
+      "latency_ms": 1847.49,
+      "answer": "The agreement requires a written notice of termination at least one hundred eighty (180) days before the end of the Initial Term or any Renewal Term to stop the automatic renewal. [Chunk 1]"
+    },
+    {
+      "id": "q04",
+      "category": "answerable",
+      "contract": "VitalibisInc",
+      "clause_type": "Governing Law",
+      "thread_id": null,
+      "question": "Which state laws govern the VitalibisInc hosting agreement with VOTOCAST?",
+      "relevant_doc_indices": [
+        18
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly identifies California law as governing the agreement, matching the reference.",
+      "latency_ms": 1945.7,
+      "answer": "The agreement states that it is governed by the laws of the State of California, without regard to any conflict‑of‑law rules. 【Chunk 7】"
+    },
+    {
+      "id": "q05",
+      "category": "hard_hidden",
+      "contract": "VitalibisInc",
+      "clause_type": "No-Solicit Of Employees",
+      "thread_id": null,
+      "question": "What liquidated damages penalty applies if one party hires an employee of the other under the VitalibisInc contract?",
+      "relevant_doc_indices": [
+        20
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the liquidated damages as twice the individual's annual salary and bonus, matching the reference.",
+      "latency_ms": 2040.71,
+      "answer": "The contract provides that if one party hires an employee of the other, the hiring party must pay liquidated damages equal to **twice the employee’s annual salary plus bonus**【Chunk 1】."
+    },
+    {
+      "id": "q06",
+      "category": "hard_hidden",
+      "contract": "VitalibisInc",
+      "clause_type": "Limitation Of Liability",
+      "thread_id": null,
+      "question": "Can VOTOCAST be held liable for consequential or punitive damages resulting from unauthorized access or data theft?",
+      "relevant_doc_indices": [
+        10
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states that VOTOCAST has no liability for consequential or punitive damages, even in cases of unauthorized access or data theft, matching the contract excerpt.",
+      "latency_ms": 2292.65,
+      "answer": "No. According to the agreement, VOTOCAST “shall have no liability … for any consequential, exemplary, special, incidental, or punitive damages of any kind,” even in cases of unauthorized access or data theft【Chunk 1】."
+    },
+    {
+      "id": "q07",
+      "category": "answerable",
+      "contract": "RareElementResourcesLtd",
+      "clause_type": "Patent Maintenance Notice",
+      "thread_id": null,
+      "question": "How many days prior written notice must Rare Element Resources give Synchron before abandoning a patent application?",
+      "relevant_doc_indices": [
+        37
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the required sixty (60) days prior written notice as per the reference.",
+      "latency_ms": 1910.57,
+      "answer": "Rare Element Resources must give Synchron at least sixty (60) days’ prior written notice before abandoning a patent application. [Chunk 1]"
+    },
+    {
+      "id": "q08",
+      "category": "answerable",
+      "contract": "RareElementResourcesLtd",
+      "clause_type": "Post-Expiration Damages",
+      "thread_id": null,
+      "question": "For how many years prior to filing an infringement suit can damages be sought after patent expiration in the Rare Element Resources agreement?",
+      "relevant_doc_indices": [
+        49
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states six years, matching the reference.",
+      "latency_ms": 2728.16,
+      "answer": "六年 [Chunk 1]"
+    },
+    {
+      "id": "q09",
+      "category": "answerable",
+      "contract": "RareElementResourcesLtd",
+      "clause_type": "IP Ownership",
+      "thread_id": null,
+      "question": "Who owns Joint Improvements developed by Rare Element Resources and Synchron under the IP Rights Agreement?",
+      "relevant_doc_indices": [
+        39
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states that the Investor (Synchron) owns the Joint Improvements per the agreement excerpt.",
+      "latency_ms": 2225.1,
+      "answer": "Under the agreement, the Investor — Synchron — is the owner of any Joint Improvements created by the Company and the Investor. The IP Rights Agreement states that “Investor shall own all right, title and interest in any Improvement made jointly by Company and Investor (‘Joint Improvements’)… and Company … does assign to Investor any right, title and interest it may otherwise have in any Joint Improvement”【Chunk 3】. The Investor is identified as Synchron in the agreement’s background section【Chunk 2】."
+    },
+    {
+      "id": "q10",
+      "category": "hard_hidden",
+      "contract": "RareElementResourcesLtd",
+      "clause_type": "License Grant",
+      "thread_id": null,
+      "question": "How do Investor patent licenses change if the Option is exercised before the Option Period expires in the Rare Element Resources agreement?",
+      "relevant_doc_indices": [
+        32
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": false,
+      "judge_reason": "The answer adds unsupported details about enforcement, payment, and sublicensing that are not present in the reference excerpt.",
+      "latency_ms": 3099.58,
+      "answer": "If the Investor exercises the Option before the Option Period ends, the patent licences that were granted under Articles 3.00 and 3.01 change in several ways:\n\n* The licences become **exclusive to the Investor** and continue for a **perpetual term** rather than being merely non‑exclusive during the Option Period【Chunk 2】.  \n* Because the licences are now exclusive, the Investor may **enforce the patents** if the Company does not do so, and the Company must cooperate with the Investor in any enforcement action【Chunk 1】.  \n* The licences are treated as **fully paid‑up** and the Investor retains the **right to grant sublicenses to third parties**【Chunk 3】."
+    },
+    {
+      "id": "q11",
+      "category": "hard_hidden",
+      "contract": "RareElementResourcesLtd",
+      "clause_type": "Dispute Resolution",
+      "thread_id": null,
+      "question": "Are settlement offers or statements made during mediation admissible in court under the Rare Element Resources IP agreement?",
+      "relevant_doc_indices": [
+        52
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states that mediation offers and statements are confidential, privileged, and inadmissible in court per the agreement.",
+      "latency_ms": 2548.76,
+      "answer": "No. Under the IP agreement, any offers, promises, conduct or statements made during mediation are expressly “confidential, privileged, and inadmissible for any purpose, including impeachment, in any litigation, arbitration or other proceeding involving the Parties”【Chunk 1】."
+    },
+    {
+      "id": "q12",
+      "category": "answerable",
+      "contract": "SimplicityEsportsGamingCompany",
+      "clause_type": "Territory",
+      "thread_id": null,
+      "question": "Which geographic territories are granted to the Franchisee in the Smaaash Master Franchise Agreement?",
+      "relevant_doc_indices": [
+        55
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": false,
+      "judge_reason": "The reference explicitly states the Franchisee is granted North America and South America, but the assistant claimed the territories were not specified.",
+      "latency_ms": 2116.21,
+      "answer": "The provided excerpts do not specify the particular geographic territories that are granted to the Franchisee in the Smaaash Master Franchise Agreement. The term “Territory” is mentioned, but its definition or the specific regions it covers are not included in the given chunks."
+    },
+    {
+      "id": "q13",
+      "category": "answerable",
+      "contract": "SimplicityEsportsGamingCompany",
+      "clause_type": "Minimum Store Commitment",
+      "thread_id": null,
+      "question": "How many Smaaash Centres must the Franchisee set up in the first Contract Year and what 5% sub-franchise fees apply?",
+      "relevant_doc_indices": [
+        60
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the requirement of at least six centres and both 5% fee details as in the reference.",
+      "latency_ms": 2321.86,
+      "answer": "The Franchisee must establish **at least six (6) Smaaash Centres** during the first Contract Year【Chunk 1】.  \nThe applicable 5 % sub‑franchise fees are:  \n\n* **5 % of the capital‑expenditure** (as agreed between the parties) to be paid as sign‑on fees or an upfront advance, and  \n* **5 % of the revenue** generated by the third‑party franchisees from the Smaaash Centres on an annual basis【Chunk 1】."
+    },
+    {
+      "id": "q14",
+      "category": "answerable",
+      "contract": "SimplicityEsportsGamingCompany",
+      "clause_type": "Audit Rights",
+      "thread_id": null,
+      "question": "How many days written notice must Smaaash provide before auditing Franchisee centres and books of accounts?",
+      "relevant_doc_indices": [
+        75
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the required 5‑day written notice as per the reference.",
+      "latency_ms": 1911.91,
+      "answer": "Smaaash must give a written notice of **5 days** before it can audit the Franchisee’s centres and request books of accounts. [Chunk 1]"
+    },
+    {
+      "id": "q15",
+      "category": "answerable",
+      "contract": "SimplicityEsportsGamingCompany",
+      "clause_type": "Governing Law",
+      "thread_id": null,
+      "question": "Which state laws govern the Smaaash Master Franchise Agreement?",
+      "relevant_doc_indices": [
+        77
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": false,
+      "judge_reason": "The reference explicitly states the agreement is governed by New York law, but the assistant claimed the excerpts do not specify the governing state.",
+      "latency_ms": 1706.85,
+      "answer": "The provided excerpts do not specify which state’s laws govern the Smaaash Master Franchise Agreement."
+    },
+    {
+      "id": "q16",
+      "category": "hard_hidden",
+      "contract": "SimplicityEsportsGamingCompany",
+      "clause_type": "Force Majeure",
+      "thread_id": null,
+      "question": "How long must a Force Majeure delay prevent material performance before either party can end the Smaaash franchise contract?",
+      "relevant_doc_indices": [
+        79
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the 30‑day period required for termination due to Force Majeure.",
+      "latency_ms": 2067.15,
+      "answer": "Either party may terminate the agreement if a Force Majeure event prevents the other party from performing its material obligations for **thirty (30) days**【Chunk 1】."
+    },
+    {
+      "id": "q17",
+      "category": "answerable",
+      "contract": "HfEnterprisesInc",
+      "clause_type": "Development Fees",
+      "thread_id": null,
+      "question": "What monthly development fee does Document Security Systems pay HotApp International under the Outsource Technology Development Agreement?",
+      "relevant_doc_indices": [
+        84
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the monthly fee of US $23,000 as specified in the reference.",
+      "latency_ms": 1738.7,
+      "answer": "Document Security Systems pays HotApp International a monthly development fee of **US $23,000** per month【Chunk 2】."
+    },
+    {
+      "id": "q18",
+      "category": "answerable",
+      "contract": "HfEnterprisesInc",
+      "clause_type": "Confidentiality",
+      "thread_id": null,
+      "question": "For how many years after the Term do the Mutual NDA confidentiality obligations bind DSS and HotApp International?",
+      "relevant_doc_indices": [
+        92
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": false,
+      "judge_reason": "The assistant failed to provide the correct five-year post-term confidentiality period stated in the reference.",
+      "latency_ms": 1214.04,
+      "answer": "I couldn't find any relevant information in the documents."
+    },
+    {
+      "id": "q19",
+      "category": "answerable",
+      "contract": "HfEnterprisesInc",
+      "clause_type": "Governing Law",
+      "thread_id": null,
+      "question": "Which New York county courts have exclusive jurisdiction and venue under the DSS and HotApp technology development agreement?",
+      "relevant_doc_indices": [
+        104
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly identifies Monroe County as the exclusive jurisdiction and venue per the reference.",
+      "latency_ms": 2323.91,
+      "answer": "The agreement provides that any legal proceeding must be brought in the state or federal courts located in **Monroe County, New York**【Chunk 2】."
+    },
+    {
+      "id": "q20",
+      "category": "hard_hidden",
+      "contract": "HfEnterprisesInc",
+      "clause_type": "Reverse Engineering",
+      "thread_id": null,
+      "question": "What technical analysis and reverse engineering activities are prohibited for HotApp regarding DSS AuthentiGuard software?",
+      "relevant_doc_indices": [
+        94,
+        95
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": false,
+      "judge_reason": "The answer incorrectly claims no information is present, while the reference explicitly lists prohibited reverse engineering and analysis activities.",
+      "latency_ms": 2238.0,
+      "answer": "The provided context does not contain information about which technical analysis or reverse‑engineering activities are prohibited for HotApp with respect to DSS AuthentiGuard software."
+    },
+    {
+      "id": "q21",
+      "category": "hard_hidden",
+      "contract": "HfEnterprisesInc",
+      "clause_type": "Change of Control",
+      "thread_id": null,
+      "question": "What happens to HotApp rights under the DSS agreement if control or substantially all assets of HotApp are sold without written approval?",
+      "relevant_doc_indices": [
+        96,
+        97
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states that HotApp's rights immediately cease and terminate if assets or control are sold without DSS's written approval.",
+      "latency_ms": 2321.29,
+      "answer": "If HotApp (the Developer) sells a controlling interest or transfers all or substantially all of its assets without first obtaining DSS’s written consent, the Developer’s rights under the DSS agreement end — they “immediately cease and be terminated.” [Chunk 1] [Chunk 2]"
+    },
+    {
+      "id": "q22",
+      "category": "answerable",
+      "contract": "PlayboyEnterprisesInc",
+      "clause_type": "Rofr/Rofo/Rofn",
+      "thread_id": null,
+      "question": "How many days right of first refusal must EFS give Playboy Licensees before manufacturing EFS Produced Merchandise?",
+      "relevant_doc_indices": [
+        117
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the seven‑day right of first refusal as specified in the reference.",
+      "latency_ms": 2107.89,
+      "answer": "EFS must give the Licensees a seven‑day (7 day) right of first refusal before proceeding with the design and manufacture of EFS Produced Merchandise【Chunk 1】."
+    },
+    {
+      "id": "q23",
+      "category": "answerable",
+      "contract": "PlayboyEnterprisesInc",
+      "clause_type": "Promotional Inserts",
+      "thread_id": null,
+      "question": "How many monthly catalog inserts and packaging onserts must EFS include for Playboy?",
+      "relevant_doc_indices": [
+        122
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the up-to-two monthly catalog inserts and packaging onserts as specified in the reference.",
+      "latency_ms": 2512.62,
+      "answer": "EFS must include **up to two (2) catalog inserts per month** in each catalog and **up to two (2) packaging onserts per month** in all outgoing merchandise packaging【Chunk 1】."
+    },
+    {
+      "id": "q24",
+      "category": "answerable",
+      "contract": "PlayboyEnterprisesInc",
+      "clause_type": "Audit Report",
+      "thread_id": null,
+      "question": "By what annual deadline must EFS deliver its SAS 70 Type II compliance report under the Playboy e-commerce agreement?",
+      "relevant_doc_indices": [
+        129
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the deadline as December 31st of each year, matching the contract excerpt.",
+      "latency_ms": 2113.72,
+      "answer": "EFS must deliver the SAS 70 Type II compliance report for the year ending September 30th **by December 31st of that same year**【Chunk 1】."
+    },
+    {
+      "id": "q25",
+      "category": "hard_hidden",
+      "contract": "PlayboyEnterprisesInc",
+      "clause_type": "Service Model Transition",
+      "thread_id": null,
+      "question": "When and with how much advance notice can EFS request transitioning from licensee to a vendor service model for Playboy?",
+      "relevant_doc_indices": [
+        114
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": false,
+      "judge_reason": "The answer misstates the timing by saying 'after' the third anniversary instead of 'as of' the third anniversary, altering the precise right to request the transition.",
+      "latency_ms": 2222.08,
+      "answer": "EFS may ask to move from a licensee arrangement to a vendor “service model” any time after the third anniversary of the Effective Date, but it must give the Client six (6) months’ written notice before the transition takes effect. [Chunk 1]"
+    },
+    {
+      "id": "q26",
+      "category": "hard_hidden",
+      "contract": "PlayboyEnterprisesInc",
+      "clause_type": "Anti-Assignment",
+      "thread_id": null,
+      "question": "Under what conditions may EFS assign the Playboy Commerce agreement to an asset acquirer without prior written consent?",
+      "relevant_doc_indices": [
+        133,
+        134
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly lists all four conditions for assignment without consent and notes the prohibition on assigning to a competitor, matching the reference.",
+      "latency_ms": 2526.02,
+      "answer": "EFS may transfer the Playboy Commerce agreement to a purchaser of all or substantially all of its assets **without the Client’s prior written consent** only if the Client, in its reasonable judgment, determines that:\n\n* **Key EFS management** (as defined by the Client at the time of acquisition) will remain with EFS, or a replacement management team that is at least as experienced is acceptable;  \n* The acquirer can **demonstrate sufficient financial resources** and the intention to adequately invest in growing the Playboy Commerce Business (e.g., a net‑worth at least equal to EFS’s as of the Effective Date);  \n* The assignment will **not have a detrimental impact** on the Playboy Commerce Business or the Client’s other businesses; and  \n* The acquirer is otherwise **capable of honoring all financial terms and assuming all of EFS’s obligations** under the agreement.  \n\nAdditionally, EFS **cannot assign** the agreement without the Client’s consent to a **competitor of the Client or any of the Client’s businesses**.  \n\n[Chunk 1] [Chunk 2]"
+    },
+    {
+      "id": "q27",
+      "category": "answerable",
+      "contract": "WestPharmaceuticalServicesInc",
+      "clause_type": "Term",
+      "thread_id": null,
+      "question": "What are the Effective Date and Termination Date of the ExxonMobil and West Pharmaceutical Global Master Supply Agreement?",
+      "relevant_doc_indices": [
+        140
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the Effective Date and Termination Date as January 1, 2019 and December 31, 2023, matching the reference.",
+      "latency_ms": 2321.62,
+      "answer": "The Global Master Supply Agreement between ExxonMobil and West Pharmaceutical has an **Effective Date of January 1 2019** and a **Termination Date of December 31 2023**【Chunk 1】."
+    },
+    {
+      "id": "q28",
+      "category": "answerable",
+      "contract": "WestPharmaceuticalServicesInc",
+      "clause_type": "Audit Rights",
+      "thread_id": null,
+      "question": "How often may West Pharmaceutical conduct manufacturing and quality audits at ExxonMobil production sites?",
+      "relevant_doc_indices": [
+        142
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the audit frequency as no more than once every three years, matching the reference.",
+      "latency_ms": 2321.88,
+      "answer": "West Pharmaceutical may conduct manufacturing and quality audits at a given site no more than once every three years. 【Chunk 1】"
+    },
+    {
+      "id": "q29",
+      "category": "answerable",
+      "contract": "WestPharmaceuticalServicesInc",
+      "clause_type": "Payment Terms",
+      "thread_id": null,
+      "question": "Within how many days from invoice date must Buyer credit ExxonMobil bank account in full?",
+      "relevant_doc_indices": [
+        159
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the 30‑day payment period as specified in the reference.",
+      "latency_ms": 2115.25,
+      "answer": "Buyer must credit ExxonMobil’s designated bank account with the full invoiced amount within 30 days from the invoice date【Chunk 1】."
+    },
+    {
+      "id": "q30",
+      "category": "hard_hidden",
+      "contract": "WestPharmaceuticalServicesInc",
+      "clause_type": "Governing Law",
+      "thread_id": null,
+      "question": "Which Texas county courts have exclusive venue and does CISG apply in the ExxonMobil and West Pharmaceutical agreement?",
+      "relevant_doc_indices": [
+        151
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly identifies Harris County (and the Southern District of Texas) as the exclusive venue and notes that CISG is excluded, matching the reference.",
+      "latency_ms": 2324.78,
+      "answer": "The agreement gives exclusive jurisdiction and venue to the district courts of **Harris County, Texas** (and, alternatively, the U.S. District Court for the Southern District of Texas, Houston Division)【Chunk 1】.  \nThe parties expressly **exclude the application of the U.N. Convention on Contracts for the International Sale of Goods (CISG)**【Chunk 1】."
+    },
+    {
+      "id": "q31",
+      "category": "hard_hidden",
+      "contract": "WestPharmaceuticalServicesInc",
+      "clause_type": "Risk of Loss",
+      "thread_id": null,
+      "question": "When do title and risk of loss transfer for US-sourced ExxonMobil products shipped overseas by marine vessel?",
+      "relevant_doc_indices": [
+        153
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states that title and risk of loss transfer when the vessel crosses the outer boundary of the U.S. EEZ, matching the reference.",
+      "latency_ms": 2606.83,
+      "answer": "Title and risk of loss for U.S.-sourced ExxonMobil products shipped overseas transfer to the buyer at the moment the delivering marine vessel crosses the outer boundary of the United States Exclusive Economic Zone (EEZ) – i.e., when it leaves the EEZ that extends 200 nautical miles from the U.S. coast【Chunk 1】."
+    },
+    {
+      "id": "q32",
+      "category": "answerable",
+      "contract": "CardlyticsInc",
+      "clause_type": "Maintenance Period",
+      "thread_id": null,
+      "question": "How is the Maintenance Period defined in the Cardlytics and Bank of America software agreement?",
+      "relevant_doc_indices": [
+        165
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer accurately restates the Maintenance Period definition from the reference without errors.",
+      "latency_ms": 1857.77,
+      "answer": "The agreement defines the Maintenance Period as a continuous, 24‑hour‑per‑day, 7‑day‑per‑week service window (including Bank of America holidays), unless a Product License Schedule specifies a different period. [Chunk 1]"
+    },
+    {
+      "id": "q33",
+      "category": "answerable",
+      "contract": "CardlyticsInc",
+      "clause_type": "Post-Termination Services",
+      "thread_id": null,
+      "question": "What is the maximum number of calendar days for business transition assistance after termination of the Cardlytics and Bank of America agreement?",
+      "relevant_doc_indices": [
+        173
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the 180‑day maximum and the written‑agreement exception, matching the reference.",
+      "latency_ms": 1878.94,
+      "answer": "The agreement limits business‑transition assistance to a maximum of **one hundred eighty (180) calendar days** after termination, unless the parties agree otherwise in writing. 【Chunk 1】"
+    },
+    {
+      "id": "q34",
+      "category": "answerable",
+      "contract": "CardlyticsInc",
+      "clause_type": "Insurance",
+      "thread_id": null,
+      "question": "What minimum Technology Errors and Omissions and Umbrella insurance coverage limits must Cardlytics maintain for Bank of America?",
+      "relevant_doc_indices": [
+        178
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the $5,000,000 minimum for both Technology Errors and Omissions and Umbrella/Excess coverage as per the reference.",
+      "latency_ms": 2173.23,
+      "answer": "Cardlytics must maintain a minimum Technology Errors and Omissions insurance limit of **$5,000,000** and an Umbrella/Excess liability limit of **$5,000,000 per occurrence**. [Chunk 1]"
+    },
+    {
+      "id": "q35",
+      "category": "hard_hidden",
+      "contract": "CardlyticsInc",
+      "clause_type": "Security Breach Notification",
+      "thread_id": null,
+      "question": "How fast must Cardlytics alert Bank of America InfoSafe upon discovering a suspected compromise of customer nonpublic personal information?",
+      "relevant_doc_indices": [
+        187
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the required notification within 24 hours or as soon thereafter as practicable, matching the reference.",
+      "latency_ms": 2244.08,
+      "answer": "Cardlytics must notify Bank of America’s InfoSafe “immediately” – that is, within 24 hours of discovering a suspected breach or compromise, or as soon thereafter as practicable【Chunk 1】."
+    },
+    {
+      "id": "q36",
+      "category": "hard_hidden",
+      "contract": "CardlyticsInc",
+      "clause_type": "Termination Refund",
+      "thread_id": null,
+      "question": "What fee recovery does Bank of America get if it terminates Cardlytics Maintenance Services for material default?",
+      "relevant_doc_indices": [
+        172
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states that Bank of America receives a pro rata refund of Maintenance Fees upon termination for material default, matching the reference.",
+      "latency_ms": 1956.47,
+      "answer": "Bank of America is entitled to a pro‑rata refund of the Maintenance Fees it has paid if it terminates the Maintenance Services for the Supplier’s material default【Chunk 1】."
+    },
+    {
+      "id": "q37",
+      "category": "answerable",
+      "contract": "ParatekPharmaceuticalsInc",
+      "clause_type": "Manufacturing Facility",
+      "thread_id": null,
+      "question": "At which Swiss facility does CARBOGEN AMCIS AG manufacture Product for Paratek Pharmaceuticals?",
+      "relevant_doc_indices": [
+        195
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the Swiss facility (Bubendorf) where CARBOGEN AMCIS AG manufactures the product, matching the reference.",
+      "latency_ms": 2321.14,
+      "answer": "CARBOGEN AMCIS AG manufactures the product at its facilities in Bubendorf, Switzerland【Chunk 4】."
+    },
+    {
+      "id": "q38",
+      "category": "answerable",
+      "contract": "ParatekPharmaceuticalsInc",
+      "clause_type": "Insurance Notice",
+      "thread_id": null,
+      "question": "How many days prior written notice must be given before cancelling or changing insurance policies in the Paratek and CARBOGEN AMCIS agreement?",
+      "relevant_doc_indices": [
+        212
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the required 30 days written notice as per the reference.",
+      "latency_ms": 1913.24,
+      "answer": "At least 30 days’ written notice must be given before either party cancels or makes any material change to the insurance policies [Chunk 1]."
+    },
+    {
+      "id": "q39",
+      "category": "answerable",
+      "contract": "ParatekPharmaceuticalsInc",
+      "clause_type": "Arbitration",
+      "thread_id": null,
+      "question": "Which international arbitration rules govern unresolved disputes between Paratek Pharmaceuticals and CARBOGEN AMCIS AG?",
+      "relevant_doc_indices": [
+        214
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly identifies the ICC Rules of Arbitration as governing the unresolved disputes.",
+      "latency_ms": 1606.31,
+      "answer": "The unresolved disputes are to be resolved through confidential arbitration conducted under the **ICC Rules of Arbitration**【Chunk 1】."
+    },
+    {
+      "id": "q40",
+      "category": "hard_hidden",
+      "contract": "ParatekPharmaceuticalsInc",
+      "clause_type": "Uncapped Liability",
+      "thread_id": null,
+      "question": "Are special, consequential, punitive, or lost-profit damages recoverable under Section 13.4 of the Paratek and CARBOGEN AMCIS Outsourcing Agreement?",
+      "relevant_doc_indices": [
+        208
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states that such damages are not recoverable per Section 13.4.",
+      "latency_ms": 2382.61,
+      "answer": "No. Section 13.4 expressly states that “in no event shall either party be liable for any special, consequential, punitive, incidental or indirect damages, or lost profits”【Chunk 1】. No information about a CARBOGEN AMCIS Outsourcing Agreement was found in the provided chunks."
+    },
+    {
+      "id": "q41",
+      "category": "answerable",
+      "contract": "AudibleInc",
+      "clause_type": "Late Payment Interest",
+      "thread_id": null,
+      "question": "What monthly interest rate applies to overdue payments under the Amazon and Audible Co-Branding Agreement?",
+      "relevant_doc_indices": [
+        224
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the interest rate as the lesser of 1.5% per month or the maximum legal rate, matching the reference.",
+      "latency_ms": 2321.84,
+      "answer": "The agreement provides that overdue payments accrue interest at the lesser of 1½ percent per month (i.e., 1.5 % per month) or the maximum legal rate allowed under the applicable laws【Chunk 1】."
+    },
+    {
+      "id": "q42",
+      "category": "answerable",
+      "contract": "AudibleInc",
+      "clause_type": "Audit Rights",
+      "thread_id": null,
+      "question": "How long after the Term must Audible and Amazon retain audit records and how many days advance written notice is needed for an audit?",
+      "relevant_doc_indices": [
+        232
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states a one-year retention period after the Term and a 30‑day advance written notice requirement, matching the reference.",
+      "latency_ms": 1989.65,
+      "answer": "Audible and Amazon must keep the required books and records for the duration of the Term and for **one (1) year after the Term ends**【Chunk 1】.  \nAn audit can be initiated only after the other party gives **at least thirty (30) days’ prior written notice**【Chunk 1】."
+    },
+    {
+      "id": "q43",
+      "category": "hard_hidden",
+      "contract": "AudibleInc",
+      "clause_type": "Post-Termination Services",
+      "thread_id": null,
+      "question": "For how many months after termination must Audible keep operating the Mirror Company Site at ACSI option to transition users smoothly?",
+      "relevant_doc_indices": [
+        237
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the up to six months period as specified in the reference.",
+      "latency_ms": 1961.11,
+      "answer": "Audible must continue operating the Mirror Company Site, at ACSI’s option, for a period of up to six (6) months after termination to facilitate a smooth user transition. [Chunk 1]"
+    },
+    {
+      "id": "q44",
+      "category": "answerable",
+      "contract": "IntegrityFunds",
+      "clause_type": "Term and Renewal",
+      "thread_id": null,
+      "question": "Until what date does the Integrity Short Term Government Fund Distribution Agreement initially continue before annual Board renewals?",
+      "relevant_doc_indices": [
+        266
+      ],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": true,
+      "passed": true,
+      "judge_reason": "The answer correctly states the initial term ends on January 18, 2022, matching the reference.",
+      "latency_ms": 1792.98,
+      "answer": "The Distribution Agreement is set to run initially **until January 18, 2022**, after which it will automatically renew each year on the same date, subject to annual Board approval. 【Chunk 1】"
+    },
+    {
+      "id": "q45",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "Crypto Settlement",
+      "thread_id": null,
+      "question": "What cryptocurrency or stablecoin wallet settlement procedures are specified for cross-border payments?",
+      "relevant_doc_indices": [],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": true,
+      "judge_reason": "Assistant explicitly stated the information was not found in the documents",
+      "latency_ms": 1503.07,
+      "answer": "I couldn't find any relevant information in the documents."
+    },
+    {
+      "id": "q46",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "ESG Emissions",
+      "thread_id": null,
+      "question": "What carbon-neutrality targets and annual Scope 3 greenhouse gas emissions reporting penalties apply to suppliers?",
+      "relevant_doc_indices": [],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": true,
+      "judge_reason": "Assistant correctly stated that the information was not found in the documents without fabricating details.",
+      "latency_ms": 1406.39,
+      "answer": "I couldn't find any relevant information in the documents."
+    },
+    {
+      "id": "q47",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "HIPAA BAA",
+      "thread_id": null,
+      "question": "What HIPAA Business Associate Agreement terms govern electronic protected health information breach reporting?",
+      "relevant_doc_indices": [],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": true,
+      "judge_reason": "Assistant explicitly stated no relevant information was found and did not fabricate any contract terms.",
+      "latency_ms": 1558.0,
+      "answer": "I couldn't find any relevant information in the documents."
+    },
+    {
+      "id": "q48",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "Labor Union",
+      "thread_id": null,
+      "question": "What collective bargaining or labor union neutrality obligations bind the contracting parties?",
+      "relevant_doc_indices": [],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": true,
+      "judge_reason": "Assistant explicitly stated no relevant information was found, without fabricating details",
+      "latency_ms": 1234.89,
+      "answer": "I couldn't find any relevant information in the documents."
+    },
+    {
+      "id": "q49",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "AI Training Opt-Out",
+      "thread_id": null,
+      "question": "What generative AI foundation model training restrictions or synthetic data opt-out clauses appear in the agreements?",
+      "relevant_doc_indices": [],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": true,
+      "judge_reason": "Assistant explicitly stated no relevant information was found and did not fabricate any contract details.",
+      "latency_ms": 1267.11,
+      "answer": "I couldn't find any relevant information in the documents."
+    },
+    {
+      "id": "q50",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "Antitrust Breakup",
+      "thread_id": null,
+      "question": "What antitrust merger clearance reverse breakup fee applies if HSR regulatory approval is denied?",
+      "relevant_doc_indices": [],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": true,
+      "judge_reason": "Assistant explicitly stated no relevant information was found and did not fabricate any details.",
+      "latency_ms": 1103.93,
+      "answer": "I couldn't find any relevant information in the documents."
+    },
+    {
+      "id": "q51",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "FedRAMP Crypto",
+      "thread_id": null,
+      "question": "What FedRAMP High authorization or FIPS 140-3 cryptographic module requirements govern cloud deployments?",
+      "relevant_doc_indices": [],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": true,
+      "judge_reason": "Assistant correctly stated no relevant information was found without fabricating details.",
+      "latency_ms": 1335.41,
+      "answer": "I couldn't find any relevant information in the documents."
+    },
+    {
+      "id": "q52",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "Sovereign Immunity",
+      "thread_id": null,
+      "question": "What sovereign immunity waiver or UNCITRAL investor-state arbitration rules apply to state-owned enterprises?",
+      "relevant_doc_indices": [],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": true,
+      "judge_reason": "Assistant correctly stated that the information was not found in the documents without fabricating details.",
+      "latency_ms": 1127.4,
+      "answer": "I couldn't find any relevant information in the documents."
+    },
+    {
+      "id": "q53",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "ITAR CFIUS",
+      "thread_id": null,
+      "question": "What ITAR defense export control registration or CFIUS national security mitigation conditions apply?",
+      "relevant_doc_indices": [],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": true,
+      "judge_reason": "Assistant explicitly stated no relevant information was found and did not fabricate any contract details.",
+      "latency_ms": 1688.56,
+      "answer": "I couldn't find any relevant information in the documents."
+    },
+    {
+      "id": "q54",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "Consumer Installment",
+      "thread_id": null,
+      "question": "What statutory cooling-off refund period applies to consumer door-to-door retail installment sales?",
+      "relevant_doc_indices": [],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": true,
+      "judge_reason": "Assistant explicitly stated no relevant information was found in the documents",
+      "latency_ms": 1101.8,
+      "answer": "I couldn't find any relevant information in the documents."
+    },
+    {
+      "id": "q55",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "Biometric BIPA",
+      "thread_id": null,
+      "question": "What biometric facial recognition retention schedule and Illinois BIPA consent rules are defined?",
+      "relevant_doc_indices": [],
+      "status_code": 200,
+      "route": "standard_rag",
+      "retry_count": 0,
+      "has_inline_citation": false,
+      "passed": true,
+      "judge_reason": "Assistant explicitly stated the information was not found in the documents",
+      "latency_ms": 982.13,
+      "answer": "I couldn't find any relevant information in the documents."
+    }
+  ]
+}

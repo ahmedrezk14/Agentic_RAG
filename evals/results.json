@@ -5,63 +5,81 @@
   "results": [
     {
       "mode": "dense",
+      "hit_rate_at_5": 0.8636,
       "overall_recall_at_5": 0.8523,
       "answerable_recall_at_5": 0.7931,
       "hard_hidden_recall_at_5": 0.9667,
       "mrr_at_5": 0.6852,
       "unanswerable_fpr_at_5": 0.0,
       "unanswerable_rejection_acc": 1.0,
-      "avg_latency_ms": 120.94,
-      "p50_latency_ms": 120.27,
-      "p95_latency_ms": 170.11
+      "avg_latency_ms": 288.83,
+      "p50_latency_ms": 145.93,
+      "p95_latency_ms": 325.3
     },
     {
       "mode": "sparse",
+      "hit_rate_at_5": 0.75,
       "overall_recall_at_5": 0.75,
       "answerable_recall_at_5": 0.7241,
       "hard_hidden_recall_at_5": 0.8,
       "mrr_at_5": 0.5739,
       "unanswerable_fpr_at_5": 0.0,
       "unanswerable_rejection_acc": 1.0,
-      "avg_latency_ms": 15.99,
-      "p50_latency_ms": 15.4,
-      "p95_latency_ms": 21.07
+      "avg_latency_ms": 25.46,
+      "p50_latency_ms": 26.34,
+      "p95_latency_ms": 36.76
     },
     {
       "mode": "hybrid_rrf",
+      "hit_rate_at_5": 0.8864,
       "overall_recall_at_5": 0.875,
       "answerable_recall_at_5": 0.8276,
       "hard_hidden_recall_at_5": 0.9667,
       "mrr_at_5": 0.6902,
       "unanswerable_fpr_at_5": 0.9091,
       "unanswerable_rejection_acc": 0.0909,
-      "avg_latency_ms": 154.26,
-      "p50_latency_ms": 148.62,
-      "p95_latency_ms": 237.67
+      "avg_latency_ms": 140.46,
+      "p50_latency_ms": 129.7,
+      "p95_latency_ms": 189.26
     },
     {
       "mode": "hybrid_mmr",
+      "hit_rate_at_5": 0.9091,
       "overall_recall_at_5": 0.8864,
       "answerable_recall_at_5": 0.8621,
       "hard_hidden_recall_at_5": 0.9333,
       "mrr_at_5": 0.703,
       "unanswerable_fpr_at_5": 0.8182,
       "unanswerable_rejection_acc": 0.1818,
-      "avg_latency_ms": 325.39,
-      "p50_latency_ms": 322.61,
-      "p95_latency_ms": 374.87
+      "avg_latency_ms": 296.65,
+      "p50_latency_ms": 257.05,
+      "p95_latency_ms": 642.67
     },
     {
       "mode": "hybrid_rerank",
+      "hit_rate_at_5": 0.8864,
       "overall_recall_at_5": 0.8864,
       "answerable_recall_at_5": 0.8621,
       "hard_hidden_recall_at_5": 0.9333,
       "mrr_at_5": 0.8201,
       "unanswerable_fpr_at_5": 0.0,
       "unanswerable_rejection_acc": 1.0,
-      "avg_latency_ms": 1332.23,
-      "p50_latency_ms": 1181.93,
-      "p95_latency_ms": 2183.85
+      "avg_latency_ms": 851.25,
+      "p50_latency_ms": 757.59,
+      "p95_latency_ms": 993.62
+    },
+    {
+      "mode": "hybrid_rerank_filtered",
+      "hit_rate_at_5": 0.8864,
+      "overall_recall_at_5": 0.8864,
+      "answerable_recall_at_5": 0.8621,
+      "hard_hidden_recall_at_5": 0.9333,
+      "mrr_at_5": 0.8201,
+      "unanswerable_fpr_at_5": 0.0,
+      "unanswerable_rejection_acc": 1.0,
+      "avg_latency_ms": 781.78,
+      "p50_latency_ms": 741.63,
+      "p95_latency_ms": 1037.45
     }
   ]
 }

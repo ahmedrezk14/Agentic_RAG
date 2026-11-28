@@ -1,4 +1,4 @@
-"""End-to-end 5-mode retrieval evaluation: Recall@5, MRR@5, Latency (mean/p50/p95), and Unanswerable FPR@5."""
+"""End-to-end 6-mode retrieval evaluation: Hit Rate@5, Recall@5, MRR@5, Latency (mean/p50/p95), and Unanswerable FPR@5."""
 
 import argparse
 import asyncio
@@ -19,6 +19,7 @@ MODES = [
     {"label": "hybrid_rrf", "search_mode": "hybrid", "use_reranker": False, "use_mmr": False, "fp_threshold": 0.70},
     {"label": "hybrid_mmr", "search_mode": "hybrid", "use_reranker": False, "use_mmr": True, "fp_threshold": 0.70},
     {"label": "hybrid_rerank", "search_mode": "hybrid", "use_reranker": True, "use_mmr": False, "fp_threshold": -1.0, "rerank_score_threshold": -1.0},
+    {"label": "hybrid_rerank_filtered", "search_mode": "hybrid", "use_reranker": True, "use_mmr": False, "use_metadata_filter": True, "fp_threshold": -1.0, "rerank_score_threshold": -1.0},
 ]
 
 
@@ -134,16 +135,26 @@ async def setup_eval_project(
         )
     )
 
+    def _extract_source(doc_text: str) -> str:
+        """Extract the leading [ContractName] tag from a CUAD chunk as source."""
+        if doc_text.startswith("[") and "]" in doc_text:
+            return doc_text[1 : doc_text.index("]")].strip()
+        return "cuad_eval_corpus.txt"
+
     chunk_records = [
         DataChunk(
             chunk_text=text,
-            chunk_metadata={"doc_index": idx},
+            chunk_metadata={
+                "doc_index": idx,
+                "source": _extract_source(text),
+            },
             chunk_order=idx + 1,
             chunk_project_id=project.project_id,
             chunk_asset_id=asset.asset_id,
         )
         for idx, text in enumerate(documents)
     ]
+    
     await chunk_model.insert_many_chunks(chunks=chunk_records)
 
     stored_chunks = await chunk_model.get_project_chunks(
@@ -162,8 +173,56 @@ async def setup_eval_project(
     return {c.chunk_metadata["doc_index"]: c.chunk_id for c in stored_chunks}
 
 
+async def get_existing_eval_index(
+    db_client,
+    nlp_controller,
+    expected_count: int,
+    project_id: int,
+) -> Dict[int, int] | None:
+    """Return existing doc_index->chunk_id mapping if project_id already has source-tagged chunks."""
+    from models.ChunkModel import ChunkModel
+    from models.ProjectModel import ProjectModel
+    from sqlalchemy import text as sql_text
+
+    project = await (await ProjectModel.create_instance(db_client)).get_project_or_create_one(
+        project_id=project_id
+    )
+    collection_name = nlp_controller.create_collection_name(project_id=project.project_id)
+    if not await nlp_controller.vectordb_client.is_collection_exited(collection_name=collection_name):
+        return None
+
+    async with db_client() as session:
+        async with session.begin():
+            row = (
+                await session.execute(
+                    sql_text(
+                        f"SELECT COUNT(*) AS total, "
+                        f"COUNT(*) FILTER (WHERE metadata ? 'source') AS with_source "
+                        f"FROM {collection_name}"
+                    )
+                )
+            ).fetchone()
+    if not row or row.total != expected_count or row.with_source != expected_count:
+        return None
+
+    chunk_model = await ChunkModel.create_instance(db_client=db_client)
+    stored_chunks = await chunk_model.get_project_chunks(
+        project_id=project.project_id, page_no=1, page_size=expected_count + 50
+    )
+    if len(stored_chunks) != expected_count:
+        return None
+    if not all(
+        isinstance(c.chunk_metadata, dict)
+        and "doc_index" in c.chunk_metadata
+        and "source" in c.chunk_metadata
+        for c in stored_chunks
+    ):
+        return None
+    return {c.chunk_metadata["doc_index"]: c.chunk_id for c in stored_chunks}
+
+
 async def run_eval(args: argparse.Namespace) -> Dict[str, Any]:
-    """Run all 5 retrieval modes and compute Recall@5, MRR@5, Latency, and Unanswerable metrics."""
+    """Run all 6 retrieval modes and compute Hit@5, Recall@5, MRR@5, Latency, and Unanswerable metrics."""
     if str(SRC_DIR) not in sys.path:
         sys.path.insert(0, str(SRC_DIR))
     os.chdir(SRC_DIR)
@@ -212,24 +271,43 @@ async def run_eval(args: argparse.Namespace) -> Dict[str, Any]:
     )
 
     try:
-        idx_to_chunk_id = await setup_eval_project(
-            db_client=db_client,
-            nlp_controller=nlp_controller,
-            documents=data["documents"],
-            project_id=args.project_id,
-        )
+        idx_to_chunk_id = None
+        if not args.reset:
+            idx_to_chunk_id = await get_existing_eval_index(
+                db_client=db_client,
+                nlp_controller=nlp_controller,
+                expected_count=len(data["documents"]),
+                project_id=args.project_id,
+            )
+        if idx_to_chunk_id is None:
+            idx_to_chunk_id = await setup_eval_project(
+                db_client=db_client,
+                nlp_controller=nlp_controller,
+                documents=data["documents"],
+                project_id=args.project_id,
+            )
+        else:
+            print(
+                f"Reusing existing index for project_id={args.project_id} "
+                f"({len(idx_to_chunk_id)} chunks with 'source' metadata)."
+            )
         project = await (await ProjectModel.create_instance(db_client)).get_project_or_create_one(
             project_id=args.project_id
         )
 
         mode_summaries: List[Dict[str, Any]] = []
         for mode in MODES:
-            ans_recalls, hard_recalls, all_rrs, latencies = [], [], [], []
+            ans_recalls, hard_recalls, all_hits, all_rrs, latencies = [], [], [], [], []
             unans_false_positives = 0
             unans_total = 0
 
             for q in data["queries"]:
                 cat = q["category"]
+                contract_name = q.get("contract")
+                metadata_filter = None
+                if mode.get("use_metadata_filter") and contract_name and contract_name != "OutOfScope":
+                    metadata_filter = {"source": contract_name}
+
                 t0 = time.perf_counter()
 
                 if mode["use_mmr"]:
@@ -258,6 +336,7 @@ async def run_eval(args: argparse.Namespace) -> Dict[str, Any]:
                         use_reranker=mode["use_reranker"],
                         rerank_top_k=args.rerank_top_k,
                         rerank_score_threshold=mode.get("rerank_score_threshold"),
+                        metadata_filter=metadata_filter,
                     )
                 latencies.append((time.perf_counter() - t0) * 1000.0)
                 docs = (results or [])[:5]
@@ -270,12 +349,14 @@ async def run_eval(args: argparse.Namespace) -> Dict[str, Any]:
                 else:
                     expected_ids = {idx_to_chunk_id[i] for i in q["relevant_doc_indices"]}
                     retrieved_ids = [doc.chunk_id for doc in docs]
+                    hit = 1.0 if (set(retrieved_ids) & expected_ids) else 0.0
                     recall = len(set(retrieved_ids) & expected_ids) / max(len(expected_ids), 1)
                     first_rank = next(
                         (r for r, cid in enumerate(retrieved_ids, start=1) if cid in expected_ids),
                         None,
                     )
                     rr = (1.0 / first_rank) if first_rank is not None else 0.0
+                    all_hits.append(hit)
                     all_rrs.append(rr)
                     if cat == "answerable":
                         ans_recalls.append(recall)
@@ -287,6 +368,7 @@ async def run_eval(args: argparse.Namespace) -> Dict[str, Any]:
             mode_summaries.append(
                 {
                     "mode": mode["label"],
+                    "hit_rate_at_5": round(sum(all_hits) / len(all_hits), 4),
                     "overall_recall_at_5": round(sum(combined_recalls) / len(combined_recalls), 4),
                     "answerable_recall_at_5": round(sum(ans_recalls) / len(ans_recalls), 4),
                     "hard_hidden_recall_at_5": round(sum(hard_recalls) / len(hard_recalls), 4),
@@ -311,7 +393,7 @@ async def run_eval(args: argparse.Namespace) -> Dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run 5-mode CUAD retrieval evaluation.")
+    parser = argparse.ArgumentParser(description="Run 6-mode CUAD retrieval evaluation.")
     parser.add_argument(
         "--dataset",
         default=str(PROJECT_ROOT / "evals" / "cuad_dataset.json"),
@@ -324,6 +406,11 @@ def main() -> int:
     )
     parser.add_argument("--project-id", type=int, default=99, help="Project ID for eval isolation.")
     parser.add_argument("--rerank-top-k", type=int, default=25, help="Candidates passed to reranker/MMR.")
+    parser.add_argument(
+        "--reset",
+        action="store_true",
+        help="Force reset and re-indexing of project_id even if source-tagged chunks already exist.",
+    )
     args = parser.parse_args()
     args.dataset = str(Path(args.dataset).resolve())
     args.output = str(Path(args.output).resolve())
@@ -334,18 +421,19 @@ def main() -> int:
     with out_path.open("w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
 
-    print("\n" + "=" * 108)
+    print("\n" + "=" * 126)
     print(f"CUAD RETRIEVAL EVALUATION ({report['num_queries']} queries, {report['num_documents']} chunks)")
-    print("=" * 108)
+    print("=" * 126)
     print(
-        f"{'Mode':<15} | {'Recall@5':>8} | {'Ans R@5':>8} | {'Hard R@5':>8} | "
+        f"{'Mode':<22} | {'Hit@5':>7} | {'Recall@5':>8} | {'Ans R@5':>8} | {'Hard R@5':>8} | "
         f"{'MRR@5':>7} | {'Rej Acc':>8} | {'FPR@5':>7} | {'Mean/p50/p95 (ms)':>22}"
     )
-    print("-" * 108)
+    print("-" * 126)
     for row in report["results"]:
         lat_str = f"{row['avg_latency_ms']:.1f}/{row['p50_latency_ms']:.1f}/{row['p95_latency_ms']:.1f}"
         print(
-            f"{row['mode']:<15} | "
+            f"{row['mode']:<22} | "
+            f"{row['hit_rate_at_5']:>7.4f} | "
             f"{row['overall_recall_at_5']:>8.4f} | "
             f"{row['answerable_recall_at_5']:>8.4f} | "
             f"{row['hard_hidden_recall_at_5']:>8.4f} | "
@@ -354,7 +442,7 @@ def main() -> int:
             f"{row['unanswerable_fpr_at_5']:>7.4f} | "
             f"{lat_str:>22}"
         )
-    print("=" * 108)
+    print("=" * 126)
     print(f"Saved results to: {out_path}\n")
     return 0
 
