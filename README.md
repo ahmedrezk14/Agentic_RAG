@@ -75,20 +75,20 @@ Evaluated on 55 CUAD queries (270 chunks across 10 contracts, `project_id=99`):
 
 | Retrieval Stage | Hit Rate@5 | MRR@5 | Rejection Acc | Mean Latency |
 |---|---:|---:|---:|---:|
-| Dense Only | 0.8636 | 0.6852 | 1.0000 | 288.83 ms |
-| Hybrid RRF (Dense + Sparse) | 0.8864 | 0.6902 | 0.0909 | 140.46 ms |
-| Hybrid + Cross-Encoder Rerank | 0.8864 | 0.8201 | 1.0000 | 851.25 ms |
-| **Hybrid + Rerank + Metadata Filter** | **0.8864** | **0.8201** | **1.0000** | **781.78 ms** |
+| Dense Only | 0.8636 | 0.6852 | 1.0000 | 326.65 ms |
+| Hybrid RRF (Dense + Sparse) | 0.8864 | 0.6902 | 0.0909 | 142.37 ms |
+| Hybrid + Cross-Encoder Rerank | 0.8864 | 0.8201 | 1.0000 | 1280.64 ms |
+| **Hybrid + Rerank + Metadata Filter** | **0.8864** | **0.8201** | **1.0000** | **1106.06 ms** |
 
 ### 2. Without Agent vs. With LangGraph Agent
 
 | Metric | Standard RAG (No Agent) | LangGraph Agent |
 |---|---:|---:|
-| **Answerable Accuracy** | 86.36% (38/44) | 86.36% (38/44) |
-| **Hard / Hidden Accuracy** | 80.00% (12/15) | **86.67% (13/15)** |
+| **Answerable Accuracy** | 88.64% (39/44) | **90.91% (40/44)** |
+| **Hard / Hidden Accuracy** | 86.67% (13/15) | 86.67% (13/15) |
 | **Refusal Rate** | 100.00% (11/11) | 100.00% (11/11) |
-| **Citation Coverage** | **90.91% (40/44)** | 88.64% (39/44) |
-| **Avg Latency** | **2160.27 ms** | 7137.24 ms |
+| **Citation Coverage** | 93.18% (41/44) | 93.18% (41/44) |
+| **Avg Latency** | **2165.27 ms** | 7032.68 ms |
 
 ## Project Structure
 

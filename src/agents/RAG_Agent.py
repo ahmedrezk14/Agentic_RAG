@@ -119,8 +119,9 @@ def build_rag_graph(checkpointer, nlp_controller:NLPController, db_client):
             "1. Set 'query': rewrite the latest message into a standalone question ONLY if it contains "
             "pronouns (e.g., it, they, that, those) or implicit references to prior turns; "
             "otherwise keep the latest message verbatim.\n"
-            "2. Set 'queries': produce 1 to 3 concise search sub-queries from 'query' "
-            "(1 for simple questions; 2-3 for multi-part or comparison questions).\n"
+            "2. Set 'queries': for simple single-part questions, set 'queries' to ['<exact query>'] "
+            "verbatim without stripping question words or changing company names; only split into 2-3 "
+            "sub-queries for multi-part or comparison questions.\n"
             "3. Set 'route' using these exact rules:\n"
             '   - "direct": greetings, thanks, farewells, or small talk not needing documents.\n'
             '   - "clarify": ambiguous or underspecified document requests missing key context '
@@ -157,6 +158,8 @@ def build_rag_graph(checkpointer, nlp_controller:NLPController, db_client):
         sub_queries=[]
         if isinstance(raw_queries,list):
             sub_queries=[str(q).strip() for q in raw_queries if q is not None and str(q).strip()][:3]
+        if standalone_query and standalone_query not in sub_queries:
+            sub_queries=[standalone_query,*sub_queries][:3]
         if not sub_queries:
             sub_queries=[standalone_query]
 
@@ -269,7 +272,11 @@ def build_rag_graph(checkpointer, nlp_controller:NLPController, db_client):
         system_prompt = (
             "You optimize failed search queries for hybrid keyword and semantic retrieval. "
             "Generate 1 to 3 alternative search queries by expanding abbreviations or acronyms "
-            "and adding relevant legal, contractual, or domain synonyms.\n"
+            "and adding focused legal or contractual synonyms.\n"
+            "Rules:\n"
+            "- Preserve exact company, product, and contract tokens verbatim (for example, keep "
+            "\"VitalibisInc\" intact without splitting or altering spelling).\n"
+            "- Stay focused on the core clause asked about; do not introduce unrelated clause types.\n"
             'Respond ONLY with valid JSON (no markdown): {"queries": ["..."]}'
         )
 
@@ -322,9 +329,11 @@ def build_rag_graph(checkpointer, nlp_controller:NLPController, db_client):
             "2. Entity verification: Before using or citing any chunk, verify it belongs to the exact contracting "
             "parties, company, or agreement named in the Question. Ignore chunks from unrelated contracts; if no "
             "retrieved chunk matches the named party or agreement, state clearly that the requested agreement was not found.\n"
-            "3. Do not infer, extrapolate, or add outside knowledge.\n"
-            "4. If the chunks only partially answer the question, state what is supported and note what is missing.\n"
-            "5. CRITICAL: Detect the language of the Question and respond strictly in that exact same language "
+            "3. Preserve exact quantitative, time-period, and penalty formulas verbatim from the chunks "
+            "(for example, keep \"two times ... annual salary and bonus\" exact instead of paraphrasing \"and\" to \"plus\").\n"
+            "4. Do not infer, extrapolate, or add outside knowledge.\n"
+            "5. If the chunks only partially answer the question, state what is supported and note what is missing.\n"
+            "6. CRITICAL: Detect the language of the Question and respond strictly in that exact same language "
             "(e.g., English for English, Arabic for Arabic). Never switch to Chinese or any other language." + strict_note
         )
 
@@ -354,8 +363,9 @@ def build_rag_graph(checkpointer, nlp_controller:NLPController, db_client):
         system_prompt = (
             "You are a factual grounding verifier. Verify that every factual claim in the answer is supported by, "
             "accurately paraphrased from, or directly synthesized from facts explicitly stated across the context chunks.\n"
-            "Do NOT reject valid paraphrasing, combining explicit facts from multiple chunks, transition phrases, "
-            "inline citation tags ([Chunk X] or 【Chunk X】), or statements noting that a detail or contract was not found.\n"
+            "Do NOT reject valid paraphrasing, restating premise terms from the Question alongside facts from the chunks, "
+            "combining explicit facts from multiple chunks, transition phrases, inline citation tags "
+            "([Chunk X] or 【Chunk X】), or statements noting that a detail or contract was not found.\n"
             "Return false ONLY if the answer contradicts the chunks or introduces fabricated/unsupported facts, "
             "numbers, dates, party names, or legal conclusions.\n"
             'Respond ONLY with valid JSON (no markdown): {"is_grounded": true} or {"is_grounded": false}'
@@ -363,6 +373,7 @@ def build_rag_graph(checkpointer, nlp_controller:NLPController, db_client):
 
         chunks_block="\n\n".join(state['documents'])
         user_prompt=(
+            f"Question: {state['query']}\n\n"
             f"Context chunks:\n{chunks_block}\n\n"
             f"Answer:\n{state['answer']}"
         )

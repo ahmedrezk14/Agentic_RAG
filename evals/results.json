@@ -12,9 +12,9 @@
       "mrr_at_5": 0.6852,
       "unanswerable_fpr_at_5": 0.0,
       "unanswerable_rejection_acc": 1.0,
-      "avg_latency_ms": 288.83,
-      "p50_latency_ms": 145.93,
-      "p95_latency_ms": 325.3
+      "avg_latency_ms": 326.65,
+      "p50_latency_ms": 126.99,
+      "p95_latency_ms": 255.74
     },
     {
       "mode": "sparse",
@@ -25,9 +25,9 @@
       "mrr_at_5": 0.5739,
       "unanswerable_fpr_at_5": 0.0,
       "unanswerable_rejection_acc": 1.0,
-      "avg_latency_ms": 25.46,
-      "p50_latency_ms": 26.34,
-      "p95_latency_ms": 36.76
+      "avg_latency_ms": 24.84,
+      "p50_latency_ms": 25.7,
+      "p95_latency_ms": 34.18
     },
     {
       "mode": "hybrid_rrf",
@@ -38,9 +38,9 @@
       "mrr_at_5": 0.6902,
       "unanswerable_fpr_at_5": 0.9091,
       "unanswerable_rejection_acc": 0.0909,
-      "avg_latency_ms": 140.46,
-      "p50_latency_ms": 129.7,
-      "p95_latency_ms": 189.26
+      "avg_latency_ms": 142.37,
+      "p50_latency_ms": 143.54,
+      "p95_latency_ms": 179.0
     },
     {
       "mode": "hybrid_mmr",
@@ -51,9 +51,9 @@
       "mrr_at_5": 0.703,
       "unanswerable_fpr_at_5": 0.8182,
       "unanswerable_rejection_acc": 0.1818,
-      "avg_latency_ms": 296.65,
-      "p50_latency_ms": 257.05,
-      "p95_latency_ms": 642.67
+      "avg_latency_ms": 289.57,
+      "p50_latency_ms": 290.08,
+      "p95_latency_ms": 323.16
     },
     {
       "mode": "hybrid_rerank",
@@ -64,9 +64,9 @@
       "mrr_at_5": 0.8201,
       "unanswerable_fpr_at_5": 0.0,
       "unanswerable_rejection_acc": 1.0,
-      "avg_latency_ms": 851.25,
-      "p50_latency_ms": 757.59,
-      "p95_latency_ms": 993.62
+      "avg_latency_ms": 1280.64,
+      "p50_latency_ms": 1113.75,
+      "p95_latency_ms": 2024.5
     },
     {
       "mode": "hybrid_rerank_filtered",
@@ -77,9 +77,9 @@
       "mrr_at_5": 0.8201,
       "unanswerable_fpr_at_5": 0.0,
       "unanswerable_rejection_acc": 1.0,
-      "avg_latency_ms": 781.78,
-      "p50_latency_ms": 741.63,
-      "p95_latency_ms": 1037.45
+      "avg_latency_ms": 1106.06,
+      "p50_latency_ms": 1010.3,
+      "p95_latency_ms": 1436.83
     }
   ]
 }
