@@ -50,30 +50,35 @@ class ProcessController(BaseController):
         return None
 
     def process_file_content(self,file_content:list,file_id:str,
-                             chunk_size:int=200,overlap_size: int=20):
+                             chunk_size:int=800,overlap_size: int=120):
         
         text_spllitter=RecursiveCharacterTextSplitter(
             chunk_size=chunk_size,
             chunk_overlap=overlap_size,
-            length_function=len # lamda fun 
+            length_function=len, # lamda fun 
+            separators=['\n\n','\n','. ',', ','، ', ' ', '']
         )
 
-        file_content_texts=[ rec.page_content for rec in file_content]
-        file_content_metadata=[ rec.metadata for rec in file_content]
+        file_content_texts=[]
+        file_content_metadata=[]
 
-        # chunks=text_spllitter.create_documents(
-        #     file_content_texts,
-        #     metadatas=file_content_metadata
-        # )
+        for rec in file_content:
+            if not rec.page_content:
+                continue
+
+            meta_data=dict(rec.metadata) if rec.metadata else {}
+            if file_id :
+                meta_data['source']=file_id
+
+            file_content_texts.append(rec.page_content)
+            file_content_metadata.append(meta_data)
         
-        chunks=self.process_simpler_splitter(
+        chunks=text_spllitter.create_documents(
             texts=file_content_texts,
-            metadatas=file_content_metadata,
-            chunk_size=chunk_size,  
-            file_id=file_id 
+            metadatas=file_content_metadata
         )
         
-        return chunks
+        return [chunk for chunk in chunks if len(chunk.page_content.strip())>1]
     
     def process_simpler_splitter(self, texts:List[str], metadatas, chunk_size:int=200, splitter_tag="\n", file_id:str=None):
         full_text=" ".join(texts)

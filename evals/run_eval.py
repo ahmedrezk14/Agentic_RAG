@@ -305,7 +305,11 @@ async def run_eval(args: argparse.Namespace) -> Dict[str, Any]:
                 cat = q["category"]
                 contract_name = q.get("contract")
                 metadata_filter = None
-                if mode.get("use_metadata_filter") and contract_name and contract_name != "OutOfScope":
+                if (
+                    mode.get("use_metadata_filter")
+                    and contract_name
+                    and contract_name not in ("OutOfScope", "Comparison")
+                ):
                     metadata_filter = {"source": contract_name}
 
                 t0 = time.perf_counter()

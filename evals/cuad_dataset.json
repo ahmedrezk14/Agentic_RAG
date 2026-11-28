@@ -803,6 +803,366 @@
       "clause_type": "Biometric BIPA",
       "question": "What biometric facial recognition retention schedule and Illinois BIPA consent rules are defined?",
       "relevant_doc_indices": []
+    },
+    {
+      "id": "q56",
+      "category": "hard_hidden",
+      "contract": "VitalibisInc",
+      "clause_type": "Multi-Clause Renewal and Rate Cap",
+      "question": "In the VitalibisInc Services and Hosting Agreement, how much advance written notice is required to prevent automatic renewal for successive one-year terms, and what notice period and threshold apply if VOTOCAST raises its rates during a Renewal Term?",
+      "relevant_doc_indices": [4, 14]
+    },
+    {
+      "id": "q57",
+      "category": "hard_hidden",
+      "contract": "VitalibisInc",
+      "clause_type": "Multi-Clause Confidentiality Survival and Exceptions",
+      "question": "For how long do confidentiality obligations survive after expiration or termination in the VitalibisInc agreement, and under what conditions can a party disclose information required by applicable law or regulation without breaching confidentiality?",
+      "relevant_doc_indices": [11, 13]
+    },
+    {
+      "id": "q58",
+      "category": "hard_hidden",
+      "contract": "VitalibisInc",
+      "clause_type": "Multi-Clause SOW Precedence and Change Orders",
+      "question": "Under the VitalibisInc Statement of Work, which document prevails if an irreconcilable conflict arises with the main Services and Hosting Agreement, and who is named to sign or email-approve Change Orders on behalf of Licensee?",
+      "relevant_doc_indices": [25, 26]
+    },
+    {
+      "id": "q59",
+      "category": "hard_hidden",
+      "contract": "RareElementResourcesLtd",
+      "clause_type": "Multi-Clause Improvement Ownership and Transferability",
+      "question": "In the RareElementResourcesLtd IP Rights Agreement, who owns Joint Improvements and Investor Improvements, and how do Company's transfer restrictions for its licensed rights in those improvements compare with Investor's right to assign them?",
+      "relevant_doc_indices": [38, 39, 40, 45]
+    },
+    {
+      "id": "q60",
+      "category": "hard_hidden",
+      "contract": "RareElementResourcesLtd",
+      "clause_type": "Multi-Clause Option Exercise and Enforcement",
+      "question": "In the RareElementResourcesLtd IP Rights Agreement, how does Investor's exercise of the Option before the Option Period expires affect Company's ability to terminate the agreement for material breach and Investor's right to enforce the Patents?",
+      "relevant_doc_indices": [44, 50]
+    },
+    {
+      "id": "q61",
+      "category": "hard_hidden",
+      "contract": "SimplicityEsportsGamingCompany",
+      "clause_type": "Multi-Clause Termination Triggers and Effects",
+      "question": "In the SimplicityEsportsGamingCompany Master Franchise Agreement, under what circumstances can the Franchisor terminate upon 30 days' written notice, and what happens to Franchisee's indebtedness and Smaaash Centre operations immediately upon termination?",
+      "relevant_doc_indices": [71, 72]
+    },
+    {
+      "id": "q62",
+      "category": "hard_hidden",
+      "contract": "SimplicityEsportsGamingCompany",
+      "clause_type": "Multi-Clause Venue, Jury Waiver and Fee Shifting",
+      "question": "In the SimplicityEsportsGamingCompany Master Franchise Agreement, what judicial venue and jury-trial rules apply to disputes, and what fee-shifting rule governs litigation costs and attorney's fees?",
+      "relevant_doc_indices": [77, 78]
+    },
+    {
+      "id": "q63",
+      "category": "hard_hidden",
+      "contract": "HfEnterprisesInc",
+      "clause_type": "Multi-Clause Early Termination and Post-Termination Return",
+      "question": "Under the HfEnterprisesInc Outsource Technology Development Agreement, what notice period applies to early termination without cause versus immediate termination for insolvency or IP breach, and what must Developer do with proprietary files and Improvements upon termination?",
+      "relevant_doc_indices": [85, 86]
+    },
+    {
+      "id": "q64",
+      "category": "hard_hidden",
+      "contract": "HfEnterprisesInc",
+      "clause_type": "Multi-Clause NDA Survival and Enforcement Remedies",
+      "question": "In the HfEnterprisesInc agreement, for how long do NDA protective obligations apply after the Term alongside Developer's uncapped damages liability, and what equitable remedies and legal fee recovery are available for enforcement?",
+      "relevant_doc_indices": [92, 100]
+    },
+    {
+      "id": "q65",
+      "category": "hard_hidden",
+      "contract": "PlayboyEnterprisesInc",
+      "clause_type": "Multi-Clause International Sales and Data Protection",
+      "question": "In the PlayboyEnterprisesInc agreement, what one-year restriction and tax obligation apply when EFS fulfills orders to customers in the UK and Australia, and which jurisdictions' data protection laws must EFS's Privacy Policy and operations satisfy?",
+      "relevant_doc_indices": [116, 123]
+    },
+    {
+      "id": "q66",
+      "category": "hard_hidden",
+      "contract": "WestPharmaceuticalServicesInc",
+      "clause_type": "Multi-Clause Conflict Precedence and Lab Testing Costs",
+      "question": "Under the WestPharmaceuticalServicesInc supply agreement, which document controls if a Purchase Order conflicts with the Contract, and how are independent laboratory testing costs allocated when Product conformance is disputed?",
+      "relevant_doc_indices": [138, 145]
+    },
+    {
+      "id": "q67",
+      "category": "hard_hidden",
+      "contract": "WestPharmaceuticalServicesInc",
+      "clause_type": "Multi-Clause Liability Cap, Claim Limit and Invoice Payment",
+      "question": "In the WestPharmaceuticalServicesInc agreement, what monetary cap and filing deadline apply to Buyer's legal claims against Seller, and within how many days must Buyer pay invoiced amounts without deduction or set-off?",
+      "relevant_doc_indices": [148, 159]
+    },
+    {
+      "id": "q68",
+      "category": "hard_hidden",
+      "contract": "CardlyticsInc",
+      "clause_type": "Multi-Clause Cure Period, Transition and Destruction Records",
+      "question": "In the CardlyticsInc agreement with Bank of America, how long is the cure period for a material breach before termination, what is the maximum duration of Supplier's transition cooperation after termination, and what record-keeping duty applies to Confidential Information destruction?",
+      "relevant_doc_indices": [171, 173, 188]
+    },
+    {
+      "id": "q69",
+      "category": "hard_hidden",
+      "contract": "ParatekPharmaceuticalsInc",
+      "clause_type": "Multi-Clause Subcontractor Confidentiality and Compelled Disclosure",
+      "question": "Under the ParatekPharmaceuticalsInc agreement, what confidentiality standard applies when Supplier shares information with permitted subcontractors, and what safeguard applies before a Party discloses Confidential Information under a subpoena or court order?",
+      "relevant_doc_indices": [205, 206]
+    },
+    {
+      "id": "q70",
+      "category": "hard_hidden",
+      "contract": "IntegrityFunds",
+      "clause_type": "Multi-Clause Amendment Termination and Indemnity Notice",
+      "question": "Under the IntegrityFunds Distribution and Services Agreement, how many days does the Fund have to propose requested registration statement amendments before Integrity can terminate, and within how many days after legal service must an indemnified party notify the Fund at its Minot, North Dakota office?",
+      "relevant_doc_indices": [256, 259]
+    },
+    {
+      "id": "q71",
+      "category": "hard_hidden",
+      "contract": "Comparison",
+      "clause_type": "Cross-Contract Governing Law",
+      "question": "Compare the governing law designated in the VitalibisInc Services and Hosting Agreement with the governing law designated in the SimplicityEsportsGamingCompany Master Franchise Agreement.",
+      "relevant_doc_indices": [18, 77]
+    },
+    {
+      "id": "q72",
+      "category": "hard_hidden",
+      "contract": "Comparison",
+      "clause_type": "Cross-Contract Late Payment Interest",
+      "question": "How do the monthly interest rates on overdue or late payments compare between the VitalibisInc agreement and the AudibleInc agreement?",
+      "relevant_doc_indices": [4, 224]
+    },
+    {
+      "id": "q73",
+      "category": "hard_hidden",
+      "contract": "Comparison",
+      "clause_type": "Cross-Contract Post-Termination Transition",
+      "question": "Compare the maximum post-termination transition service duration required in the CardlyticsInc agreement with Bank of America and in the AudibleInc agreement with ACSI.",
+      "relevant_doc_indices": [173, 237]
+    },
+    {
+      "id": "q74",
+      "category": "hard_hidden",
+      "contract": "Comparison",
+      "clause_type": "Cross-Contract Breach Cure Period",
+      "question": "How do the material-breach cure periods before termination compare between the RareElementResourcesLtd IP Rights Agreement and the CardlyticsInc agreement?",
+      "relevant_doc_indices": [49, 50, 171]
+    },
+    {
+      "id": "q75",
+      "category": "hard_hidden",
+      "contract": "Comparison",
+      "clause_type": "Cross-Contract Confidentiality Survival",
+      "question": "Compare how long post-termination confidentiality or NDA obligations survive under the VitalibisInc Services and Hosting Agreement versus the HfEnterprisesInc Outsource Technology Development Agreement.",
+      "relevant_doc_indices": [11, 92]
+    },
+    {
+      "id": "q76",
+      "category": "hard_hidden",
+      "contract": "Comparison",
+      "clause_type": "Cross-Contract Audit Frequency and Reporting",
+      "question": "How do the audit frequency and reporting requirements compare between the WestPharmaceuticalServicesInc supply agreement and the PlayboyEnterprisesInc commerce agreement?",
+      "relevant_doc_indices": [129, 142]
+    },
+    {
+      "id": "q77",
+      "category": "hard_hidden",
+      "contract": "Comparison",
+      "clause_type": "Cross-Contract Insurance Cancellation Notice",
+      "question": "Compare the advance notice required before cancelling or materially modifying insurance policies in the ParatekPharmaceuticalsInc agreement and the AudibleInc agreement.",
+      "relevant_doc_indices": [212, 238, 239]
+    },
+    {
+      "id": "q78",
+      "category": "hard_hidden",
+      "contract": "Comparison",
+      "clause_type": "Cross-Contract Dispute Venue",
+      "question": "Compare the exclusive court venue designated for disputes in the WestPharmaceuticalServicesInc agreement (under its Texas law clause) and in the HfEnterprisesInc agreement.",
+      "relevant_doc_indices": [104, 151]
+    },
+    {
+      "id": "q79",
+      "category": "hard_hidden",
+      "contract": "Comparison",
+      "clause_type": "Cross-Contract Dispute Escalation",
+      "question": "Compare the dispute escalation procedures required before formal adjudication in the RareElementResourcesLtd IP Rights Agreement and the ParatekPharmaceuticalsInc agreement.",
+      "relevant_doc_indices": [51, 52, 214]
+    },
+    {
+      "id": "q80",
+      "category": "hard_hidden",
+      "contract": "Comparison",
+      "clause_type": "Cross-Contract Renewal Structure",
+      "question": "Compare the automatic renewal structures and continuation conditions in the VitalibisInc agreement and the IntegrityFunds Distribution and Services Agreement.",
+      "relevant_doc_indices": [14, 266]
+    },
+    {
+      "id": "q81",
+      "category": "answerable",
+      "contract": "VitalibisInc",
+      "clause_type": "Indirect Rate Escalation Cap",
+      "question": "In the VitalibisInc contract, what ceiling applies to annual price escalations when the agreement renews, and what must the hosting provider supply if costs force it above that threshold?",
+      "relevant_doc_indices": [4]
+    },
+    {
+      "id": "q82",
+      "category": "answerable",
+      "contract": "RareElementResourcesLtd",
+      "clause_type": "Indirect Warranty Disclaimer",
+      "question": "In the RareElementResourcesLtd agreement, what guarantees regarding technical soundness, operational safety, or fitness for purpose are disclaimed by the Company for its disclosed methods?",
+      "relevant_doc_indices": [41]
+    },
+    {
+      "id": "q83",
+      "category": "answerable",
+      "contract": "SimplicityEsportsGamingCompany",
+      "clause_type": "Indirect Sub-Franchisee Fee Split",
+      "question": "In the SimplicityEsportsGamingCompany deal, what percentage fee or revenue split does the main Franchisee collect from sub-franchised entertainment locations on build-out capital spending and yearly sales?",
+      "relevant_doc_indices": [60]
+    },
+    {
+      "id": "q84",
+      "category": "answerable",
+      "contract": "HfEnterprisesInc",
+      "clause_type": "Indirect Legal Fee Shifting",
+      "question": "Under the HfEnterprisesInc agreement, who absorbs litigation, arbitration, and appellate legal bills when one side violates the contract?",
+      "relevant_doc_indices": [100]
+    },
+    {
+      "id": "q85",
+      "category": "answerable",
+      "contract": "PlayboyEnterprisesInc",
+      "clause_type": "Indirect Minimum Royalty Carryover",
+      "question": "In the PlayboyEnterprisesInc contract, can EFS carry forward excess royalty credits or claim rebates from prior years to make up for failing to hit a subsequent year's guaranteed minimum payout?",
+      "relevant_doc_indices": [127]
+    },
+    {
+      "id": "q86",
+      "category": "answerable",
+      "contract": "WestPharmaceuticalServicesInc",
+      "clause_type": "Indirect Railcar Detention Charges",
+      "question": "In the WestPharmaceuticalServicesInc supply contract, after how many days at the buyer's site do daily detention charges begin accruing on leased rail tank cars?",
+      "relevant_doc_indices": [150]
+    },
+    {
+      "id": "q87",
+      "category": "answerable",
+      "contract": "CardlyticsInc",
+      "clause_type": "Indirect Consequential Damages Carve-Out",
+      "question": "Under the CardlyticsInc contract with Bank of America, which categories of wrongdoing or contractual duties remain exempt from the ban on recovering consequential and lost-profit damages?",
+      "relevant_doc_indices": [180]
+    },
+    {
+      "id": "q88",
+      "category": "answerable",
+      "contract": "ParatekPharmaceuticalsInc",
+      "clause_type": "Indirect Facility Observation Rights",
+      "question": "In the ParatekPharmaceuticalsInc manufacturing agreement, what on-site monitoring rights does Customer hold during production hours, and how must Supplier handle third-party records during such visits?",
+      "relevant_doc_indices": [196]
+    },
+    {
+      "id": "q89",
+      "category": "answerable",
+      "contract": "AudibleInc",
+      "clause_type": "Indirect Post-Term Insurance Protection",
+      "question": "Under the AudibleInc agreement, how long after the contract ends must Audible keep its commercial insurance active, and what specific beneficiary protections must those policies extend to Amazon (ACSI)?",
+      "relevant_doc_indices": [238, 239]
+    },
+    {
+      "id": "q90",
+      "category": "answerable",
+      "contract": "IntegrityFunds",
+      "clause_type": "Indirect Personal Liability Shield",
+      "question": "Under the IntegrityFunds Distribution and Services Agreement, who is shielded from personal financial exposure for the Fund's contractual commitments, and what assets alone back those obligations?",
+      "relevant_doc_indices": [268]
+    },
+    {
+      "id": "q91",
+      "category": "hard_hidden",
+      "contract": "WestPharmaceuticalServicesInc",
+      "clause_type": "Subtle Conditional Assignment Exception",
+      "question": "Under the Assignment clause of the WestPharmaceuticalServicesInc supply agreement, when is prior consent NOT required to assign the contract, and what ownership threshold defines a qualifying affiliate under that exception?",
+      "relevant_doc_indices": [158]
+    },
+    {
+      "id": "q92",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "False Premise Cross-Contract Facility",
+      "question": "In the VitalibisInc Services and Hosting Agreement, what quality assurance protocols apply to manufacturing at VOTOCAST's facility in Bubendorf, Switzerland?",
+      "relevant_doc_indices": []
+    },
+    {
+      "id": "q93",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "False Premise Cross-Contract Franchise",
+      "question": "In the CardlyticsInc agreement with Bank of America, how many Smaaash Centres is Supplier required to open in South America during the first Contract Year?",
+      "relevant_doc_indices": []
+    },
+    {
+      "id": "q94",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "False Premise Cross-Contract Maritime",
+      "question": "Under the IntegrityFunds Distribution and Services Agreement, at what nautical-mile boundary of the U.S. Exclusive Economic Zone does risk of loss pass for Fund Share deliveries?",
+      "relevant_doc_indices": []
+    },
+    {
+      "id": "q95",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "False Premise Cross-Contract Patents",
+      "question": "In the PlayboyEnterprisesInc agreement with EFS, what reserved non-exclusive license does PEII retain to practice rare earth mineral separation Patents?",
+      "relevant_doc_indices": []
+    },
+    {
+      "id": "q96",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "False Premise Cross-Contract Fees",
+      "question": "In the AudibleInc Co-Branding, Marketing and Distribution Agreement, what monthly $23,000 technology development fee must Audible pay to HotApp International Ltd. in Hong Kong?",
+      "relevant_doc_indices": []
+    },
+    {
+      "id": "q97",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "False Premise Cross-Contract Security",
+      "question": "In the ParatekPharmaceuticalsInc manufacturing agreement, within how many hours must CARBOGEN AMCIS AG telephone Bank of America's InfoSafe team following a facility breach?",
+      "relevant_doc_indices": []
+    },
+    {
+      "id": "q98",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "GDPR Standard Contractual Clauses",
+      "question": "What European Union GDPR Standard Contractual Clauses and Data Protection Officer appointment timeline are required under the PlayboyEnterprisesInc Privacy Policy section?",
+      "relevant_doc_indices": []
+    },
+    {
+      "id": "q99",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "PCI-DSS Tokenization",
+      "question": "What PCI-DSS Level 1 cardholder tokenization audit cadence and SWIFT wire settlement cutoff apply under the CardlyticsInc agreement with Bank of America?",
+      "relevant_doc_indices": []
+    },
+    {
+      "id": "q100",
+      "category": "unanswerable",
+      "contract": "OutOfScope",
+      "clause_type": "Escrow Agent and OSHA",
+      "question": "What annual third-party escrow agent maintenance fee and OSHA workplace safety penalty reimbursement schedule apply under the WestPharmaceuticalServicesInc agreement?",
+      "relevant_doc_indices": []
     }
   ]
 }

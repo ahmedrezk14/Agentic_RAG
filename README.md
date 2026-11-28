@@ -67,28 +67,28 @@ sub-query + metadata_filter
   -> "[id=<chunk_id>]\n<text>" strings, merged across sub-queries
 ```
 
-## Evaluation Results (CUAD Benchmark - 55 Queries)
+## Evaluation Results (CUAD Benchmark - 100 Queries)
 
-Evaluated on 55 CUAD queries (270 chunks across 10 contracts, `project_id=99`):
+Evaluated on 100 CUAD queries (270 chunks across 10 contracts, `project_id=99`):
 
 ### 1. Retrieval Pipeline Impact (`evals/run_eval.py`)
 
 | Retrieval Stage | Hit Rate@5 | MRR@5 | Rejection Acc | Mean Latency |
 |---|---:|---:|---:|---:|
-| Dense Only | 0.8636 | 0.6852 | 1.0000 | 288.83 ms |
-| Hybrid RRF (Dense + Sparse) | 0.8864 | 0.6902 | 0.0909 | 140.46 ms |
-| Hybrid + Cross-Encoder Rerank | 0.8864 | 0.8201 | 1.0000 | 851.25 ms |
-| **Hybrid + Rerank + Metadata Filter** | **0.8864** | **0.8201** | **1.0000** | **781.78 ms** |
+| Dense Only | 0.8875 | 0.7706 | 0.7000 | 244.60 ms |
+| Hybrid RRF (Dense + Sparse) | 0.8875 | 0.7671 | 0.1000 | 225.25 ms |
+| Hybrid + Cross-Encoder Rerank | 0.9000 | 0.8292 | 0.6500 | 1169.38 ms |
+| **Hybrid + Rerank + Metadata Filter** | **0.9000** | **0.8292** | **0.6500** | **1147.20 ms** |
 
 ### 2. Without Agent vs. With LangGraph Agent
 
 | Metric | Standard RAG (No Agent) | LangGraph Agent |
 |---|---:|---:|
-| **Answerable Accuracy** | 86.36% (38/44) | 86.36% (38/44) |
-| **Hard / Hidden Accuracy** | 80.00% (12/15) | **86.67% (13/15)** |
-| **Refusal Rate** | 100.00% (11/11) | 100.00% (11/11) |
-| **Citation Coverage** | **90.91% (40/44)** | 88.64% (39/44) |
-| **Avg Latency** | **2160.27 ms** | 7137.24 ms |
+| **Answerable Accuracy** | 76.25% (61/80) | **81.25% (65/80)** |
+| **Hard / Hidden Accuracy** | 63.41% (26/41) | **70.73% (29/41)** |
+| **Refusal Rate** | 100.00% (20/20) | 100.00% (20/20) |
+| **Citation Coverage** | 91.25% (73/80) | **95.00% (76/80)** |
+| **Avg Latency** | **1929.32 ms** | 8092.04 ms |
 
 ## Project Structure
 
